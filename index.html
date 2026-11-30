@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMA + FQE Chess Player Lookup — Chrome Extension</title>
+<meta name="description" content="Look up Québec scholastic chess players across Chess'n Math (CMA) and the FQE in one view: merged tournament history, head-to-head records and ratings from both systems.">
+<style>
+  :root { --blue: #1450a0; --ink: #1f2328; --mut: #57606a; --line: #e5e9ee; --bg: #f6f8fa; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--ink); line-height: 1.65; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 64px; }
+  header { text-align: center; padding: 56px 20px 8px; }
+  header img { width: 96px; height: 96px; }
+  h1 { font-size: 30px; margin: 14px 0 6px; }
+  .tag { color: var(--mut); font-size: 17px; max-width: 640px; margin: 0 auto; }
+  h2 { font-size: 20px; margin: 40px 0 10px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .feat { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: #fff; }
+  .feat b { display: block; margin-bottom: 4px; }
+  .feat span { color: var(--mut); font-size: 14.5px; }
+  ol, ul { padding-left: 22px; }
+  code { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: 13.5px; }
+  .note { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; color: var(--mut); font-size: 14.5px; margin-top: 36px; }
+  footer { text-align: center; color: var(--mut); font-size: 14px; margin-top: 40px; }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon128.png" alt="Extension icon">
+  <h1>CMA + FQE Chess Player Lookup</h1>
+  <p class="tag">One lookup for Québec scholastic chess: search a player by name or ID and see Chess'n Math (CMA) and FQE records merged in a single side-panel view.</p>
+</header>
+
+<div class="wrap">
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="feat"><b>One search box</b><span>A player name, a 7-digit CMA ID, or a 5–6 digit FQE matricule. Same-name results show rating / school or region / expiry so you pick the right person.</span></div>
+    <div class="feat"><b>Player card</b><span>Current CMA rating, FQE rapid and classical ratings, and a combined win–draw–loss record with win rate across both systems.</span></div>
+    <div class="feat"><b>Merged tournament history</b><span>CMA and FQE events in one chronological list with per-round results and a year filter. Long lists paginate with "show more".</span></div>
+    <div class="feat"><b>Head-to-head &amp; opponents table</b><span>Every past meeting against any opponent, across both systems — click a row in the opponents table or type a name or ID.</span></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p>The two systems share no common ID, so the extension bridges them by player name: a CMA player's name is matched against the FQE membership directory, and a confirmed pairing is remembered locally so later lookups merge automatically. Everything runs in your browser — queries go directly to the two public sites, <code>chess-math.org</code> and <code>fqechecs.qc.ca</code>. There is no server and no account.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li><b>Chrome Web Store:</b> listing in preparation.</li>
+    <li><b>Load unpacked:</b> download this repository, open <code>chrome://extensions</code>, enable Developer mode, click <b>Load unpacked</b> and select the folder containing <code>manifest.json</code>. Click the toolbar icon to open the side panel.</li>
+  </ol>
+
+  <h2>Privacy</h2>
+  <p>The extension collects no personal data, has no analytics or tracking, and stores only the CMA ↔ FQE pairing map locally on your device. Full details: <a href="privacy.html">Privacy Policy</a>.</p>
+
+  <div class="note"><b>Unofficial tool.</b> Not affiliated with or endorsed by the Chess'n Math Association or the Fédération québécoise des échecs. All data comes from their public websites and belongs to them; the source sites are authoritative.</div>
+
+  <footer>Source code: <a href="https://github.com/">GitHub repository</a> · <a href="privacy.html">Privacy Policy</a></footer>
+</div>
+</body>
+</html>
