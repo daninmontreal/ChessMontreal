@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>♞ CMA + FQE 棋手查询</h1>
+  </header>
+
+  <section class="card">
+    <label class="lbl" for="playerId">棋手（姓名、Chess'n Math 号或 FQE 会员号）</label>
+    <div class="row">
+      <input id="playerId" type="text" placeholder="例如 Alex Tremblay，或任一系统的编号">
+      <button id="btnPlayer">查询</button>
+    </div>
+    <div class="row bind-row">
+      <input id="yearInput" type="text" inputmode="numeric" placeholder="年份筛选，如 2025（留空 = 全部）">
+      <button id="btnYear">筛选</button>
+    </div>
+    <div id="playerStatus" class="status"></div>
+    <div id="playerCard" class="hidden">
+      <div class="pname" id="pName"></div>
+      <div class="pmeta" id="pMeta"></div>
+      <div class="stats" id="pStats"></div>
+      <div id="fqeStatus" class="status"></div>
+      <div id="fqeTourns"></div>
+      <div class="row bind-row">
+        <input id="fqeMatricule" type="text" inputmode="numeric" placeholder="FQE 会员号（手动绑定）">
+        <button id="btnFqeBind">绑定</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="chooserCard">
+    <div class="lbl" id="chooserTitle">请选择</div>
+    <div id="chooserList"></div>
+  </section>
+
+  <section class="card hidden" id="h2hCard">
+    <label class="lbl" for="oppId">对阵历史 — 输入对手姓名或 ID（CMA 号或 FQE 会员号均可，两边合并统计）</label>
+    <div class="row">
+      <input id="oppId" type="text" placeholder="对手姓名或棋手 ID">
+      <button id="btnH2H">查对阵</button>
+    </div>
+    <div id="h2hResult"></div>
+    <div id="freqWrap" class="hidden">
+      <div class="lbl">对阵表（全部对手，点击看明细）</div>
+      <div id="freqList"></div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="tournCard">
+    <div class="lbl">全部比赛（Chess'n Math + FQE 合并，点击展开逐轮战绩）</div>
+    <div id="tournList"></div>
+  </section>
+
+  <footer>数据来源：chess-math.org · Chess'n Math Association；fqechecs.qc.ca · Fédération québécoise des échecs</footer>
+  <script src="popup.js"></script>
+</body>
+</html>

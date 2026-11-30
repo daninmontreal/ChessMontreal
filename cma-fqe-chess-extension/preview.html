@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>界面预览</title><style>* { box-sizing: border-box; }
+/* 界面跑在 Chrome 侧边栏里：宽度由侧边栏决定（可拖动），高度与浏览器窗口一致，内容自然滚动 */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  padding: 10px;
+  overflow-y: auto;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #1c2733;
+  background: #f4f6f9;
+}
+header h1 { font-size: 15px; margin: 2px 0 8px; }
+.card {
+  background: #fff;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+.row { display: flex; gap: 6px; }
+.row input {
+  flex: 1;
+  padding: 7px 8px;
+  border: 1px solid #c3ccd6;
+  border-radius: 6px;
+  font-size: 13px;
+}
+button {
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #1450a0;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:hover { background: #0f3f7e; }
+button:disabled { background: #9db8d6; cursor: default; }
+.chips { margin-top: 8px; }
+.hint { color: #667; font-size: 12px; }
+.chip {
+  background: #e8eef7;
+  color: #1450a0;
+  padding: 3px 9px;
+  font-size: 12px;
+  border-radius: 20px;
+}
+.chip:hover { background: #d6e2f2; }
+.status { margin-top: 8px; color: #667; min-height: 16px; }
+.status.err { color: #b3261e; }
+.hidden { display: none; }
+.pname { font-size: 16px; font-weight: 700; margin-top: 4px; }
+.pmeta { color: #55606c; margin: 2px 0 6px; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.stat {
+  background: #eef3fa;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.stat b { font-size: 13px; }
+table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+th, td { text-align: left; padding: 4px 5px; border-bottom: 1px solid #edf0f4; vertical-align: top; }
+th { color: #55606c; font-weight: 600; font-size: 12px; }
+.trow { cursor: pointer; }
+.trow:hover td { background: #f2f6fb; }
+.detail td { background: #fafcfe; }
+.rounds { font-size: 12px; line-height: 1.7; }
+.w { color: #137333; font-weight: 600; }
+.l { color: #b3261e; font-weight: 600; }
+.d { color: #8a6d00; font-weight: 600; }
+.opp { cursor: pointer; }
+.opp:hover td { background: #f2f6fb; }
+.meet { font-size: 12px; line-height: 1.7; }
+.mut { color: #8894a1; }
+footer { color: #8894a1; font-size: 11px; text-align: center; padding: 2px 0 4px; }
+.delta-up { color: #137333; }
+.delta-dn { color: #b3261e; }
+.bind-row { margin-top: 8px; }
+.fqe-hist { margin-top: 6px; font-size: 12px; color: #44536a; line-height: 1.7; }
+.fqe-tourn-head { margin-top: 10px; }
+.tag { font-size: 10px; padding: 1px 5px; border-radius: 8px; vertical-align: 1px; }
+.tag-cma { background: #e8eef7; color: #1450a0; }
+.tag-fqe { background: #fdeeda; color: #8a5a00; }
+.choice { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 8px 10px; background: #eef3fa; color: #1c2733; border: 1px solid #d5dee9; border-radius: 6px; font-size: 13px; cursor: pointer; }
+.choice:hover { background: #e2ebf7; }
+</style></head><body>
+  <header>
+    <h1>♞ CMA + FQE 棋手查询</h1>
+  </header>
+
+  <section class="card">
+    <label class="lbl" for="playerId">棋手（姓名、Chess'n Math 号或 FQE 会员号）</label>
+    <div class="row">
+      <input id="playerId" type="text" placeholder="例如 Louis Wang、1646638 或 116014">
+      <button id="btnPlayer">查询</button>
+    </div>
+    <div class="chips">
+      <span class="hint">快捷：</span>
+      <button class="chip" data-id="1646638">Louis Wang · 1646638</button>
+      <button class="chip" data-id="1431955">Ruoyu Wang · 1431955</button>
+    </div>
+    <div class="row bind-row">
+      <input id="yearInput" type="text" inputmode="numeric" placeholder="年份筛选，如 2025（留空 = 全部）">
+      <button id="btnYear">筛选</button>
+    </div>
+    <div id="playerStatus" class="status"></div>
+    <div id="playerCard" class="">
+      <div class="pname" id="pName">Wang Louis</div>
+      <div class="pmeta" id="pMeta">CMA 1646638 · FQE 116014</div>
+      <div class="stats" id="pStats"><span class="stat">CMA 当前分 <b>822</b></span><span class="stat">FQE 快棋 <b>1142</b></span><span class="stat">FQE 慢棋 <b>—</b></span><span class="stat">总战绩 <b>59 胜 2 和 36 负 · 胜率 60.8%</b></span></div>
+      <div id="fqeStatus" class="status"></div>
+      <div id="fqeTourns"></div>
+      <div class="row bind-row">
+        <input id="fqeMatricule" type="text" inputmode="numeric" placeholder="FQE 会员号（手动绑定）">
+        <button id="btnFqeBind">绑定</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card hidden" id="chooserCard">
+    <div class="lbl" id="chooserTitle">请选择</div>
+    <div id="chooserList"></div>
+  </section>
+
+  <section class="card" id="h2hCard">
+    <label class="lbl" for="oppId">对阵历史 — 输入对手姓名或 ID（CMA 号或 FQE 会员号均可，两边合并统计）</label>
+    <div class="row">
+      <input id="oppId" type="text" placeholder="对手姓名或棋手 ID">
+      <button id="btnH2H">查对阵</button>
+    </div>
+    <div id="h2hResult"><div class="meet"><b>Royce Wang</b> <span class="mut">(CMA 1613564 · FQE 114852)</span>：共交手 5 局，0 胜 0 和 5 负<br>2026-04-26 · <span class="tag tag-cma">CMA</span> Défi Échiquéen du Québec 2026 · 第 5 轮 <span class="l">负</span><br>2026-03-19 · <span class="tag tag-fqe">FQE</span> Grand Tour Phase 3 · 第 2 轮 <span class="l">负</span><br>2026-01-29 · <span class="tag tag-fqe">FQE</span> Grand Tour Phase 2 · 第 2 轮 <span class="l">负</span><br>2026-01-18 · <span class="tag tag-cma">CMA</span> GRAND PRIX SCOLAIRE 2025-2026 - 18 janvier 2026 · 第 3 轮 <span class="l">负</span><br>2025-11-26 · <span class="tag tag-fqe">FQE</span> Grand Tour Phase 1 · 第 5 轮 <span class="l">负</span></div><div class="meet"><button class="chip" id="btnOppFqe">查该对手的 FQE 等级分</button> <span id="oppFqeOut"></span></div></div>
+    <div id="freqWrap" class="">
+      <div class="lbl">对阵表（全部对手，点击看明细）</div>
+      <div id="freqList"><table><thead><tr><th>对手</th><th>交手</th><th>战绩（胜-和-负）</th></tr></thead><tbody><tr class="opp" data-key="ANDREW BECHARA"><td>Andrew Bechara <span class="mut">(CMA 1591108)</span></td><td>6 局</td><td>3–0–3</td></tr><tr class="opp" data-key="ROYCE WANG"><td>Royce Wang <span class="mut">(CMA 1613564 · FQE 114852)</span></td><td>5 局</td><td>0–0–5</td></tr><tr class="opp" data-key="CATALINA DE HAUBRUGE LEO"><td>Léo Haubruge de Catalina <span class="mut">(CMA 1646649)</span></td><td>3 局</td><td>3–0–0</td></tr><tr class="opp" data-key="BOTT VICTOR"><td>Victor Bott <span class="mut">(CMA 1681986 · FQE 117060)</span></td><td>3 局</td><td>2–0–1</td></tr><tr class="opp" data-key="LI MIKE"><td>Mike Li <span class="mut">(CMA 1673482)</span></td><td>3 局</td><td>2–0–1</td></tr><tr class="opp" data-key="JIAYANG TENG"><td>Jiayang Teng <span class="mut">(CMA 1628594)</span></td><td>3 局</td><td>2–0–1</td></tr><tr class="opp" data-key="CHEN STEVEN"><td>Steven Chen <span class="mut">(CMA 1591018)</span></td><td>3 局</td><td>1–0–2</td></tr><tr class="opp" data-key="AAYRA SINGH"><td>Aayra Singh <span class="mut">(CMA 1719145 · FQE 117485)</span></td><td>2 局</td><td>2–0–0</td></tr><tr class="opp" data-key="EDWIN WANG"><td>Edwin Wang <span class="mut">(CMA 1664987)</span></td><td>2 局</td><td>2–0–0</td></tr><tr class="opp" data-key="ALLAHYARY YONA"><td>Yona Allahyary <span class="mut">(CMA 1520897)</span></td><td>2 局</td><td>2–0–0</td></tr><tr class="opp" data-key="ALEX ALEXANDRE SAVARY"><td>Alexandre (Alex) Savary <span class="mut">(CMA 1527063)</span></td><td>2 局</td><td>2–0–0</td></tr><tr class="opp" data-key="KEENAN MALAK"><td>MALAK Keenan <span class="mut">(FQE 116186)</span></td><td>2 局</td><td>2–0–0</td></tr><tr class="opp" data-key="EMILE SAUMURE"><td>Émile Saumure <span class="mut">(CMA 1636569)</span></td><td>2 局</td><td>1–0–1</td></tr><tr class="opp" data-key="LIANYUAN WANG"><td>Lianyuan Wang <span class="mut">(CMA 1637177 · FQE 116015)</span></td><td>2 局</td><td>1–0–1</td></tr><tr class="opp" data-key="GENDREAU HUGO VINH"><td>Hugo Vinh Gendreau <span class="mut">(CMA 1724815 · FQE 115702)</span></td><td>2 局</td><td>0–0–2</td></tr><tr class="opp" data-key="LIAM YAZDANBAKHSH"><td>Liam Yazdanbakhsh <span class="mut">(CMA 1606353)</span></td><td>2 局</td><td>0–0–2</td></tr><tr class="opp" data-key="LESSARD ZACK"><td>Zack Lessard <span class="mut">(CMA 1657359)</span></td><td>2 局</td><td>0–0–2</td></tr><tr class="opp" data-key="CLEMENT LEO"><td>Leo Clement <span class="mut">(CMA 1673504)</span></td><td>2 局</td><td>0–0–2</td></tr><tr class="opp" data-key="ROUKOZ THEO"><td>ROUKOZ Theo <span class="mut">(FQE 113299)</span></td><td>2 局</td><td>0–0–2</td></tr><tr class="opp" data-key="COUPAL JACOB"><td>Jacob Coupal <span class="mut">(CMA 1727019)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="GABRIEL JIANG"><td>Gabriel Jiang <span class="mut">(CMA 1729787)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="JUNCKER KYRA"><td>Kyra Juncker <span class="mut">(CMA 1643725)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="RYAN SAUNDERS"><td>Ryan Saunders <span class="mut">(CMA 1659565)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="CHRIST OBI TAFFO"><td>Christ Obi Taffo <span class="mut">(CMA 1628278)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="LI WEIZHI"><td>Weizhi Li <span class="mut">(CMA 1659701)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="DUMORTIER GEORGE"><td>George Dumortier <span class="mut">(CMA 1659262)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="AMANDINE FOURNIER"><td>Amandine Fournier <span class="mut">(CMA 1657631)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="JESSICA KHALIL"><td>Jessica Khalil <span class="mut">(CMA 1660768)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="AMELIA QIN"><td>Amelia Qin <span class="mut">(CMA 1537075)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="AMJOUN ILIAS"><td>Ilias Amjoun <span class="mut">(CMA 1657337)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="AMJOUN AYOUB"><td>Ayoub Amjoun <span class="mut">(CMA 1673515)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="BEN KHALIFA ZAYD"><td>Zayd Ben Khalifa <span class="mut">(CMA 1673469)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="BEN KHALIFA YACIN"><td>Yacin Ben Khalifa <span class="mut">(CMA 1673458)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="CHASE LI"><td>Chase Li <span class="mut">(CMA 1673471)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="YONGKE YUE"><td>Yongke Yue <span class="mut">(CMA 1666462)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="KAMBHAMPATI LOLITH SAI"><td>Lolith Sai Kambhampati <span class="mut">(CMA 1672143)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="BERTIN LILA"><td>Lila Bertin <span class="mut">(CMA 1659982)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="HAOJUN XU"><td>Haojun Xu <span class="mut">(CMA 1647808)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="ANDY SUN"><td>Andy Sun <span class="mut">(CMA 1664291)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="BRUTSCHE LUCIEN"><td>Lucien Brutsche <span class="mut">(CMA 1646616)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="FUSTER JAHLEEL"><td>FUSTER Jahleel <span class="mut">(FQE 117758)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="GIRARD LEO"><td>GIRARD Leo <span class="mut">(FQE 117708)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="CHARLAINE MYAN NGUYEN"><td>NGUYEN Charlaine Myan <span class="mut">(FQE 117461)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="CORBETT JONATHAN"><td>CORBETT Jonathan <span class="mut">(FQE 116781)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="ELY VALIQUETTE"><td>VALIQUETTE Ely <span class="mut">(FQE 116789)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="THERIAULT TOM"><td>THÉRIAULT Tom <span class="mut">(FQE 117218)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="XIE YUANNING"><td>XIE Yuanning <span class="mut">(FQE 117074)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="HUY KYLIAN MIECH"><td>MIECH-HUY Kylian <span class="mut">(FQE 112446)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="TERESA YU"><td>YU Teresa <span class="mut">(FQE 115922)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="LAZZARI MICHAEL"><td>LAZZARI Michael <span class="mut">(FQE 115966)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="FAVARD MAELY NERIYA"><td>FAVARD Maëly Nériya <span class="mut">(FQE 116016)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="BILERMAN LUKE"><td>BILERMAN Luke <span class="mut">(FQE 114748)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="AKSEL BELLAHSENE"><td>BELLAHSENE Aksel <span class="mut">(FQE 113477)</span></td><td>1 局</td><td>1–0–0</td></tr><tr class="opp" data-key="ELLIOT SHARESTAN"><td>Elliot Sharestan <span class="mut">(CMA 1539246)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="CHARLES MACDONALD"><td>Charles MacDonald <span class="mut">(CMA 1639449)</span></td><td>1 局</td><td>0–1–0</td></tr><tr class="opp" data-key="IOANNIS SOFRONIOU"><td>Ioannis Sofroniou <span class="mut">(CMA 1659497)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="AUMONT NATHAN"><td>Nathan Aumont <span class="mut">(CMA 1637695)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="DURAND HENRI"><td>Henri Durand <span class="mut">(CMA 1601763)</span></td><td>1 局</td><td>0–1–0</td></tr><tr class="opp" data-key="CHRISTIAN HAGE"><td>Christian Hage <span class="mut">(CMA 1587734)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="AKOURY AL JAD"><td>Jad Al Akoury <span class="mut">(CMA 1628548)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="AARAV MAHAJAN"><td>Aarav Mahajan <span class="mut">(CMA 1635107)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="FAN LUCAS"><td>FAN Lucas <span class="mut">(FQE 116133)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="MARK ZHOU"><td>ZHOU  Mark <span class="mut">(FQE 117488)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="JONAS JORDAN"><td>JORDAN Jonas <span class="mut">(FQE 113512)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="ALEXANDER DIAZ"><td>DIAZ Alexander <span class="mut">(FQE 115491)</span></td><td>1 局</td><td>0–0–1</td></tr><tr class="opp" data-key="KENJI ONO"><td>ONO Kenji <span class="mut">(FQE 113456)</span></td><td>1 局</td><td>0–0–1</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="card" id="tournCard">
+    <div class="lbl">全部比赛（Chess'n Math + FQE 合并，点击展开逐轮战绩）</div>
+    <div id="tournList"><div class="status">共 19 场 · 97 局 · 59 胜 2 和 36 负 · 得分率 61.9%</div><table><thead><tr><th>日期</th><th>比赛</th><th>名次</th><th>得分</th><th>等级分</th></tr></thead><tbody><tr class="trow" data-idx="0"><td>2026-11-08</td><td><span class="tag tag-cma">CMA</span> Tournois scolaires Grand Prix 2026-2027</td><td>第 2/18 名</td><td>4/5</td><td>800 → 822 <span class="delta-up">(+22)</span></td></tr><tr class="detail" id="detail-0"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Jacob Coupal <span class="mut">(1727019)</span><br>R2 <span class="w">胜</span> Gabriel Jiang <span class="mut">(1729787)</span><br>R3 <span class="w">胜</span> Kyra Juncker <span class="mut">(1643725)</span><br>R4 <span class="w">胜</span> Aayra Singh <span class="mut">(1719145)</span><br>R5 <span class="l">负</span> Hugo Vinh Gendreau <span class="mut">(1724815)</span></div></td></tr><tr class="trow" data-idx="1"><td>2026-05-25</td><td><span class="tag tag-fqe">FQE</span> Championnat Jeunesse du Québec d'Échecs Rapide</td><td>Section F 第 13 名</td><td>4/6</td><td>1125 → 1142 <span class="delta-up">(+17)</span></td></tr><tr class="detail" id="detail-1"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> SINGH Aayra <span class="mut">(FQE 117485 · 赛前 924)</span><br>R2 <span class="l">负</span> FAN Lucas <span class="mut">(FQE 116133 · 赛前 1384)</span><br>R3 <span class="w">胜</span> FUSTER Jahleel <span class="mut">(FQE 117758 · 赛前 951)</span><br>R4 <span class="l">负</span> ROUKOZ Theo <span class="mut">(FQE 113299 · 赛前 1230)</span><br>R5 <span class="w">胜</span> GIRARD Leo <span class="mut">(FQE 117708 · 赛前 1017)</span><br>R6 <span class="w">胜</span> MALAK Keenan <span class="mut">(FQE 116186 · 赛前 938)</span></div></td></tr><tr class="trow" data-idx="2"><td>2026-04-26</td><td><span class="tag tag-cma">CMA</span> Défi Échiquéen du Québec 2026</td><td>第 6/24 名</td><td>3/7</td><td>807 → 800 <span class="delta-dn">(-7)</span></td></tr><tr class="detail hidden" id="detail-2"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Ryan Saunders <span class="mut">(1659565)</span><br>R2 <span class="w">胜</span> Christ Obi Taffo <span class="mut">(1628278)</span><br>R3 <span class="l">负</span> Liam Yazdanbakhsh <span class="mut">(1606353)</span><br>R4 <span class="w">胜</span> Edwin Wang <span class="mut">(1664987)</span><br>R5 <span class="l">负</span> Royce Wang <span class="mut">(1613564)</span><br>R6 未赛<br>R7 未赛</div></td></tr><tr class="trow" data-idx="3"><td>2026-03-19</td><td><span class="tag tag-fqe">FQE</span> Grand Tour Phase 3</td><td>Section D 第 11 名</td><td>2/5</td><td>1140 → 1125 <span class="delta-dn">(-15)</span></td></tr><tr class="detail hidden" id="detail-3"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> NGUYEN Charlaine Myan <span class="mut">(FQE 117461 · 赛前 0)</span><br>R2 <span class="l">负</span> WANG  Royce <span class="mut">(FQE 114852 · 赛前 1349)</span><br>R3 <span class="w">胜</span> CORBETT Jonathan <span class="mut">(FQE 116781 · 赛前 1084)</span><br>R4 <span class="l">负</span> BOTT Victor <span class="mut">(FQE 117060 · 赛前 1211)</span><br>R5 <span class="l">负</span> ZHOU  Mark <span class="mut">(FQE 117488 · 赛前 0)</span></div></td></tr><tr class="trow" data-idx="4"><td>2026-01-29</td><td><span class="tag tag-fqe">FQE</span> Grand Tour Phase 2</td><td>Section D 第 11 名</td><td>3/5</td><td>1132 → 1140 <span class="delta-up">(+8)</span></td></tr><tr class="detail hidden" id="detail-4"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> VALIQUETTE Ely <span class="mut">(FQE 116789 · 赛前 850)</span><br>R2 <span class="l">负</span> WANG  Royce <span class="mut">(FQE 114852 · 赛前 1315)</span><br>R3 <span class="w">胜</span> MALAK Keenan <span class="mut">(FQE 116186 · 赛前 1004)</span><br>R4 <span class="l">负</span> JORDAN Jonas <span class="mut">(FQE 113512 · 赛前 1200)</span><br>R5 <span class="w">胜</span> THÉRIAULT Tom <span class="mut">(FQE 117218 · 赛前 1034)</span></div></td></tr><tr class="trow" data-idx="5"><td>2026-01-18</td><td><span class="tag tag-cma">CMA</span> GRAND PRIX SCOLAIRE 2025-2026 - 18 janvier 2026</td><td>第 4/22 名</td><td>4/5</td><td>769 → 807 <span class="delta-up">(+38)</span></td></tr><tr class="detail hidden" id="detail-5"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Léo Haubruge de Catalina <span class="mut">(1646649)</span><br>R2 <span class="w">胜</span> Weizhi Li <span class="mut">(1659701)</span><br>R3 <span class="l">负</span> Royce Wang <span class="mut">(1613564)</span><br>R4 <span class="w">胜</span> Victor Bott <span class="mut">(1681986)</span><br>R5 <span class="w">胜</span> Andrew Bechara <span class="mut">(1591108)</span></div></td></tr><tr class="trow" data-idx="6"><td>2025-11-26</td><td><span class="tag tag-fqe">FQE</span> Grand Tour Phase 1</td><td>Section D 第 8 名</td><td>3/5</td><td>1054 → 1132 <span class="delta-up">(+78)</span></td></tr><tr class="detail hidden" id="detail-6"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> XIE Yuanning <span class="mut">(FQE 117074 · 赛前 0)</span><br>R2 <span class="l">负</span> GENDREAU Hugo Vinh <span class="mut">(FQE 115702 · 赛前 1284)</span><br>R3 <span class="w">胜</span> BOTT Victor <span class="mut">(FQE 117060 · 赛前 0)</span><br>R4 <span class="w">胜</span> MIECH-HUY Kylian <span class="mut">(FQE 112446 · 赛前 1227)</span><br>R5 <span class="l">负</span> WANG  Royce <span class="mut">(FQE 114852 · 赛前 1295)</span></div></td></tr><tr class="trow" data-idx="7"><td>2025-11-09</td><td><span class="tag tag-cma">CMA</span> Tournois scolaires Grand Prix 2025-2026</td><td>第 6/21 名</td><td>3/5</td><td>762 → 769 <span class="delta-up">(+7)</span></td></tr><tr class="detail hidden" id="detail-7"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> George Dumortier <span class="mut">(1659262)</span><br>R2 <span class="w">胜</span> Edwin Wang <span class="mut">(1664987)</span><br>R3 <span class="l">负</span> Elliot Sharestan <span class="mut">(1539246)</span><br>R4 <span class="l">负</span> Zack Lessard <span class="mut">(1657359)</span><br>R5 <span class="w">胜</span> Amandine Fournier <span class="mut">(1657631)</span></div></td></tr><tr class="trow" data-idx="8"><td>2025-08-23</td><td><span class="tag tag-cma">CMA</span> Club du Samedi</td><td>第 1/4 名</td><td>4/6</td><td>725 → 762 <span class="delta-up">(+37)</span></td></tr><tr class="detail hidden" id="detail-8"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Mike Li <span class="mut">(1673482)</span><br>R2 <span class="l">负</span> Mike Li <span class="mut">(1673482)</span><br>R3 <span class="w">胜</span> Yona Allahyary <span class="mut">(1520897)</span><br>R4 <span class="w">胜</span> Yona Allahyary <span class="mut">(1520897)</span><br>R5 <span class="l">负</span> Andrew Bechara <span class="mut">(1591108)</span><br>R6 <span class="w">胜</span> Andrew Bechara <span class="mut">(1591108)</span></div></td></tr><tr class="trow" data-idx="9"><td>2025-08-10</td><td><span class="tag tag-cma">CMA</span> Club du Samedi</td><td>第 1/6 名</td><td>4/5</td><td>631 → 725 <span class="delta-up">(+94)</span></td></tr><tr class="detail hidden" id="detail-9"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Mike Li <span class="mut">(1673482)</span><br>R2 <span class="w">胜</span> Jessica Khalil <span class="mut">(1660768)</span><br>R3 <span class="w">胜</span> Amelia Qin <span class="mut">(1537075)</span><br>R4 <span class="w">胜</span> Andrew Bechara <span class="mut">(1591108)</span><br>R5 <span class="l">负</span> Jiayang Teng <span class="mut">(1628594)</span></div></td></tr><tr class="trow" data-idx="10"><td>2025-08-02</td><td><span class="tag tag-cma">CMA</span> Club du Samedi</td><td>第 1/6 名</td><td>4/5</td><td>527 → 631 <span class="delta-up">(+104)</span></td></tr><tr class="detail hidden" id="detail-10"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Ilias Amjoun <span class="mut">(1657337)</span><br>R2 <span class="l">负</span> Steven Chen <span class="mut">(1591018)</span><br>R3 <span class="w">胜</span> Jiayang Teng <span class="mut">(1628594)</span><br>R4 <span class="w">胜</span> Émile Saumure <span class="mut">(1636569)</span><br>R5 <span class="w">胜</span> Alexandre (Alex) Savary <span class="mut">(1527063)</span></div></td></tr><tr class="trow" data-idx="11"><td>2025-07-19</td><td><span class="tag tag-cma">CMA</span> Club du Samedi</td><td>第 4/6 名</td><td>2/5</td><td>524 → 527 <span class="delta-up">(+3)</span></td></tr><tr class="detail hidden" id="detail-11"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Alexandre (Alex) Savary <span class="mut">(1527063)</span><br>R2 <span class="l">负</span> Steven Chen <span class="mut">(1591018)</span><br>R3 <span class="l">负</span> Leo Clement <span class="mut">(1673504)</span><br>R4 <span class="w">胜</span> Ayoub Amjoun <span class="mut">(1673515)</span><br>R5 <span class="l">负</span> Andrew Bechara <span class="mut">(1591108)</span></div></td></tr><tr class="trow" data-idx="12"><td>2025-07-12</td><td><span class="tag tag-cma">CMA</span> Club du Samedi</td><td>第 5/6 名</td><td>2/5</td><td>530 → 524 <span class="delta-dn">(-6)</span></td></tr><tr class="detail hidden" id="detail-12"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Steven Chen <span class="mut">(1591018)</span><br>R2 <span class="w">胜</span> Jiayang Teng <span class="mut">(1628594)</span><br>R3 <span class="l">负</span> Leo Clement <span class="mut">(1673504)</span><br>R4 <span class="l">负</span> Émile Saumure <span class="mut">(1636569)</span><br>R5 <span class="l">负</span> Andrew Bechara <span class="mut">(1591108)</span></div></td></tr><tr class="trow" data-idx="13"><td>2025-07-05</td><td><span class="tag tag-cma">CMA</span> Club du Samedi</td><td>第 1/6 名</td><td>5/5</td><td>408 → 530 <span class="delta-up">(+122)</span></td></tr><tr class="detail hidden" id="detail-13"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Zayd Ben Khalifa <span class="mut">(1673469)</span><br>R2 <span class="w">胜</span> Yacin Ben Khalifa <span class="mut">(1673458)</span><br>R3 <span class="w">胜</span> Chase Li <span class="mut">(1673471)</span><br>R4 <span class="w">胜</span> Yongke Yue <span class="mut">(1666462)</span><br>R5 <span class="w">胜</span> Lolith Sai Kambhampati <span class="mut">(1672143)</span></div></td></tr><tr class="trow" data-idx="14"><td>2025-05-26</td><td><span class="tag tag-fqe">FQE</span> Championnat Jeunesse du Québec d'Échecs Rapide 2025</td><td>Section F 第 33 名</td><td>2/5</td><td>1016 → 1054 <span class="delta-up">(+38)</span></td></tr><tr class="detail" id="detail-14"><td colspan="5"><div class="rounds">R1 <span class="l">负</span> ROUKOZ Theo <span class="mut">(FQE 113299 · 赛前 1213)</span><br>R2 <span class="l">负</span> DIAZ Alexander <span class="mut">(FQE 115491 · 赛前 1108)</span><br>R3 <span class="w">胜</span> YU Teresa <span class="mut">(FQE 115922 · 赛前 1045)</span><br>R4 <span class="l">负</span> ONO Kenji <span class="mut">(FQE 113456 · 赛前 1257)</span><br>R5 <span class="w">胜</span> LAZZARI Michael <span class="mut">(FQE 115966 · 赛前 1192)</span></div></td></tr><tr class="trow" data-idx="15"><td>2025-04-27</td><td><span class="tag tag-cma">CMA</span> Défi Échiquéen du Québec 2025</td><td>第 4/18 名</td><td>3.5/6</td><td>338 → 408 <span class="delta-up">(+70)</span></td></tr><tr class="detail hidden" id="detail-15"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Lila Bertin <span class="mut">(1659982)</span><br>R2 <span class="w">胜</span> Haojun Xu <span class="mut">(1647808)</span><br>R3 <span class="l">负</span> Zack Lessard <span class="mut">(1657359)</span><br>R4 <span class="d">和</span> Charles MacDonald <span class="mut">(1639449)</span><br>R5 <span class="w">胜</span> Léo Haubruge de Catalina <span class="mut">(1646649)</span><br>R6 <span class="l">负</span> Ioannis Sofroniou <span class="mut">(1659497)</span></div></td></tr><tr class="trow" data-idx="16"><td>2025-04-15</td><td><span class="tag tag-fqe">FQE</span> Tournoi des Bibliothèques de Montréal-Nord</td><td>Section C 第 2 名</td><td>4/5</td><td>0 → 1016 <span class="delta-up">(+1016)</span></td></tr><tr class="detail hidden" id="detail-16"><td colspan="5"><div class="rounds">R1 轮空<br>R2 <span class="w">胜</span> FAVARD Maëly Nériya <span class="mut">(FQE 116016 · 赛前 0)</span><br>R3 <span class="l">负</span> WANG Lianyuan <span class="mut">(FQE 116015 · 赛前 0)</span><br>R4 <span class="w">胜</span> BILERMAN Luke <span class="mut">(FQE 114748 · 赛前 800)</span><br>R5 <span class="w">胜</span> BELLAHSENE Aksel <span class="mut">(FQE 113477 · 赛前 730)</span></div></td></tr><tr class="trow" data-idx="17"><td>2025-04-13</td><td><span class="tag tag-cma">CMA</span> Tournoi de qualification - Dernière chance</td><td>第 6/12 名</td><td>2.5/5</td><td>305 → 338 <span class="delta-up">(+33)</span></td></tr><tr class="detail hidden" id="detail-17"><td colspan="5"><div class="rounds">R1 <span class="w">胜</span> Lianyuan Wang <span class="mut">(1637177)</span><br>R2 <span class="l">负</span> Nathan Aumont <span class="mut">(1637695)</span><br>R3 <span class="d">和</span> Henri Durand <span class="mut">(1601763)</span><br>R4 <span class="l">负</span> Liam Yazdanbakhsh <span class="mut">(1606353)</span><br>R5 <span class="w">胜</span> Andy Sun <span class="mut">(1664291)</span></div></td></tr><tr class="trow" data-idx="18"><td>2025-02-09</td><td><span class="tag tag-cma">CMA</span> Qualification AEM du 9 février 2025</td><td>第 4/6 名</td><td>2/5</td><td>0 → 305 <span class="delta-up">(+305)</span></td></tr><tr class="detail hidden" id="detail-18"><td colspan="5"><div class="rounds">R1 <span class="l">负</span> Christian Hage <span class="mut">(1587734)</span><br>R2 <span class="l">负</span> Jad Al Akoury <span class="mut">(1628548)</span><br>R3 <span class="l">负</span> Aarav Mahajan <span class="mut">(1635107)</span><br>R4 <span class="w">胜</span> Léo Haubruge de Catalina <span class="mut">(1646649)</span><br>R5 <span class="w">胜</span> Lucien Brutsche <span class="mut">(1646616)</span></div></td></tr></tbody></table></div>
+  </section>
+
+  <footer>数据来源：chess-math.org · Chess'n Math Association；fqechecs.qc.ca · Fédération québécoise des échecs</footer>
+  
+
+
+</body></html>
